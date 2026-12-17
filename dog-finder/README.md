@@ -1,39 +1,49 @@
 # Dog Finder
 
-A responsive dog gallery built with React, JavaScript and the [Dog CEO API](https://dog.ceo/dog-api/).
+A React app for browsing dog photos by breed, built with the [Dog CEO API](https://dog.ceo/dog-api/).
+
+**Live site:** https://dog-finder-vine-kohl.vercel.app
 
 ## Features
 
-- Loads 100 dog images on first visit
-- Click any dog to open a details page (image, breed, type, more photos of that breed)
-- Search by breed or pick one from the dropdown; results update as you type
-- Grid and list views, plus a Copy URL button (search, breed and view live in the URL)
-- Loading and error states, with a "Try again" button
-- Fully responsive: 4 columns on desktop, 3 on tablet, 2 on mobile
-
-## Caching
-
-- **API responses:** stored in memory and `localStorage` for 24 hours, and requests already in flight are shared, so repeat visits make no API calls
-- **Image files:** a service worker (`public/sw.js`) saves images from `images.dog.ceo` in the browser's Cache Storage and serves them cache-first. It keeps up to 300 images and removes the oldest when full.
+- Gallery of 100 dog images, combined and de-duplicated from several API requests
+- Breed search, with a short delay so the app doesn't fetch on every keystroke
+- Grid and List views, with a Copy URL button that shares the current view
+- Details page for each dog, with more photos of the same breed
+- Loading and error states, including a Try again button
+- Responsive layout, designed for phones first
 
 ## Tech
 
-React, React Router, Vite, ESLint
+- React 19 and Vite
+- React Router for the gallery and details pages
+- Tailwind CSS v4 for all styling
+- ESLint for linting
+
+## Caching and reloads
+
+- **Data cache:** breed lists and image lists are kept in memory and in `localStorage` for 10 minutes. Requests that are already in flight are shared, and failed requests are not cached.
+- **Images:** the browser's own cache serves them, so there is no service worker.
+- **Smoother loading:** while a search loads, the current grid stays on screen and fades. Results are remembered, so going back from a details page shows the grid straight away with no loader.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+Other scripts: `npm run lint` and `npm run build`.
 
 ## Project structure
 
-    src/
-      api/          cache.js, dogApi.js
-      components/   DogCard, DogGrid, Toolbar, Loader, ErrorMessage
-      hooks/        useDogs.js
-      pages/        GalleryPage, DogDetailsPage
-      utils/        dogUrl.js
-    public/
-      sw.js
-
-## Run locally
-
-    npm install
-    npm run dev
-
-Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
+```
+src/
+  api/         dogApi.js, cache.js
+  components/  DogCard, DogGrid, Toolbar, Loader, ErrorMessage
+  hooks/       useDogs.js
+  pages/       GalleryPage, DogDetailsPage
+  utils/       dogUrl.js
+```
