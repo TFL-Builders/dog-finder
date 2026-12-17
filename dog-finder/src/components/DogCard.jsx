@@ -7,7 +7,7 @@ export default function DogCard({ dog, view }) {
   return (
     <Link
       to={`/dog/${dog.breedSlug}/${dog.fileName}`}
-      className={`overflow-hidden rounded-xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl ${
+      className={`overflow-hidden rounded-xl bg-white shadow-xl transition hover:-translate-y-1 hover:shadow-xl ${
         isList ? "flex items-center" : "block"
       }`}
     >

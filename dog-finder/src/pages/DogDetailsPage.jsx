@@ -56,7 +56,8 @@ export default function DogDetailsPage() {
     <main className="mx-auto max-w-5xl p-4">
       <button
         onClick={goBack}
-        className="mb-4 cursor-pointer rounded-lg border border-gray-300 bg-white px-4 py-2 hover:bg-gray-50"
+        className="mb-4 cursor-pointer rounded-lg border border-gray-300 bg-white px-4 py-2 hover:bg-blue-600
+         hover:text-white"
       >
         ← Back
       </button>

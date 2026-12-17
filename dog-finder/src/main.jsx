@@ -11,6 +11,3 @@ createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </StrictMode>
 );
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js");
-}

@@ -1,5 +1,5 @@
 const PREFIX = "dogfinder:";
-const MAX_AGE = 24 * 60 * 60 * 1000; // 24 hours
+const MAX_AGE = 10 * 60 * 1000; // 10 minutes
 
 const memory = new Map();
 const pending = new Map();
@@ -36,7 +36,6 @@ export function getOrFetch(key, fetcher) {
   const cached = read(key);
   if (cached !== null) return Promise.resolve(cached);
 
-  // Reuse a request that is already on its way
   if (pending.has(key)) return pending.get(key);
 
   const request = fetcher()

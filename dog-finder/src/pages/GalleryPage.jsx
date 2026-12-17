@@ -22,20 +22,25 @@ export default function GalleryPage() {
     );
     setParams(next, { replace: true });
   }
-
   let content;
-  if (loading) content = <Loader />;
-  else if (error) content = <ErrorMessage message={error} onRetry={retry} />;
-  else if (!dogs.length)
+  if (loading && !dogs.length) content = <Loader />;
+  else if (error && !loading)
+    content = <ErrorMessage message={error} onRetry={retry} />;
+  else if (!loading && !dogs.length)
     content = (
       <p className="py-12 text-center">No breed matches that search.</p>
     );
-  else content = <DogGrid dogs={dogs} view={view} />;
+  else
+    content = (
+      <div className={loading ? "opacity-60 transition-opacity" : ""}>
+        <DogGrid dogs={dogs} view={view} />
+      </div>
+    );
 
   return (
     <main className="mx-auto max-w-5xl p-4">
       <header className="mb-5 text-center">
-        <h1 className="mb-1 text-3xl font-bold">🐶 Dog Finder</h1>
+        <h1 className="mb-1 text-3xl font-bold text-blue-600">🐶 Dog Finder</h1>
         <p className="text-gray-600">Browse and search dogs by breed</p>
       </header>
       <Toolbar
