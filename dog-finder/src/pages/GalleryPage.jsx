@@ -40,7 +40,7 @@ export default function GalleryPage() {
   return (
     <main className="mx-auto max-w-5xl p-4">
       <header className="mb-5 text-center">
-        <h1 className="mb-1 text-3xl font-bold text-blue-600">🐶 Dog Finder</h1>
+        <h1 className="mb-1 text-3xl font-bold text-brand">🐶 Dog Finder</h1>
         <p className="text-gray-600">Browse and search dogs by breed</p>
       </header>
       <Toolbar
